@@ -9,7 +9,6 @@ function ThemeIcon({ theme }) {
 }
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false)
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('biobrick-theme') === 'light' ? 'light' : 'dark' }
     catch { return 'dark' }
@@ -20,26 +19,21 @@ export default function Header() {
     try { localStorage.setItem('biobrick-theme', theme) } catch { /* Storage may be disabled. */ }
   }, [theme])
 
-  const closeMenu = () => setMenuOpen(false)
-
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a className="brand" href="#inicio" aria-label="BIOBRICK, ir al inicio" onClick={closeMenu}>
+        <a className="brand" href="#inicio" aria-label="BIOBRICK, ir al inicio">
           <img src="/images/logo.png" alt="BIOBRICK" />
         </a>
-        <nav className={menuOpen ? 'site-nav open' : 'site-nav'} id="site-nav" aria-label="Navegación principal">
-          <a href="#nosotros" onClick={closeMenu}>Nosotros</a>
-          <a href="#servicios" onClick={closeMenu}>Servicios</a>
-          <a href="#metodo" onClick={closeMenu}>Cómo trabajamos</a>
-          <a className="nav-contact" href="#contacto" onClick={closeMenu}>Hablemos de tu proyecto</a>
+        <nav className="site-nav" id="site-nav" aria-label="Navegación principal">
+          <a href="#nosotros">Nosotros</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#metodo">Cómo trabajamos</a>
+          <a className="nav-contact" href="#contacto">Hablemos de tu proyecto</a>
         </nav>
         <div className="header-controls">
           <button className="theme-toggle" type="button" role="switch" aria-checked={theme === 'light'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Activar tema claro' : 'Activar tema oscuro'}>
             <span className="theme-track" aria-hidden="true"><span className="theme-knob"><ThemeIcon theme={theme} /></span></span>
-          </button>
-          <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen(!menuOpen)}>
-            <span /><span /><span />
           </button>
         </div>
       </div>

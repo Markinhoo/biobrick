@@ -1,5 +1,6 @@
 import Header from './components/Header.jsx'
 import FloatingActions from './components/FloatingActions.jsx'
+import MobileNav from './components/MobileNav.jsx'
 import Footer from './components/Footer.jsx'
 import HeroSection from './sections/HeroSection.jsx'
 import AboutSection from './sections/AboutSection.jsx'
@@ -23,6 +24,7 @@ export default function App() {
       </main>
       <Footer />
       <FloatingActions />
+      <MobileNav />
     </>
   )
 }

@@ -29,6 +29,6 @@ Publica esta carpeta como un repositorio independiente e impórtalo en Vercel. D
 
 ## Interacciones
 
-- El encabezado permanece visible al desplazarse y permite cambiar entre tema claro y oscuro; la preferencia se guarda en el navegador.
-- El botón flotante de WhatsApp abre un mensaje predefinido al número comercial. Al llegar al botón de cotización, ambos se unen visualmente.
+- El encabezado permanece visible al desplazarse y permite cambiar entre tema claro y oscuro; la preferencia se guarda en el navegador. En celular, una barra inferior fija reúne la navegación y WhatsApp.
+- En escritorio, el botón flotante de WhatsApp abre un mensaje predefinido al número comercial y se une visualmente al botón de cotización. En celular, WhatsApp está fijo en la barra inferior.
 - El botón para volver al inicio aparece al avanzar por la página.

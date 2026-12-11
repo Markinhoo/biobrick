@@ -1,4 +1,5 @@
 import BrandArrow from './BrandArrow.jsx'
+import WhatsAppIcon from './WhatsAppIcon.jsx'
 import { useEffect, useState } from 'react'
 import { whatsappUrl } from '../data/contact.js'
 
@@ -22,7 +23,7 @@ export default function FloatingActions() {
       const left = document.documentElement.clientWidth - right - size
       const top = window.innerHeight - bottom - size
       const rect = quote?.getBoundingClientRect()
-      const active = Boolean(rect && rect.top < window.innerHeight - 20 && rect.bottom > (mobile ? 72 : 86) + 20)
+      const active = !mobile && Boolean(rect && rect.top < window.innerHeight - 20 && rect.bottom > (mobile ? 72 : 86) + 20)
       const x = active ? rect.left + rect.width / 2 - (left + size / 2) : 0
       const y = active ? rect.top + rect.height / 2 - (top + size / 2) : 0
       setDock({ active, x, y, left, top, size })
@@ -47,7 +48,7 @@ export default function FloatingActions() {
         <BrandArrow />
       </button>
       <a className={dock.active ? 'floating-whatsapp is-docked' : 'floating-whatsapp'} href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Solicitar información por WhatsApp" title="Escríbenos por WhatsApp" tabIndex={dock.active ? -1 : 0} style={{ left: dock.left, top: dock.top, width: dock.size, height: dock.size, '--dock-x': dock.x + 'px', '--dock-y': dock.y + 'px' }}>
-        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2.7A13.2 13.2 0 0 0 4.7 22.8L3 29l6.4-1.7A13.3 13.3 0 1 0 16 2.7Zm0 23.9a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.8 1 1-3.7-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-2.6-1.6 9.8 9.8 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.2c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.3 3.4 3 4.3 5.3 5.8c.7.5 1.3.7 1.7.9.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z" /></svg>
+        <WhatsAppIcon />
       </a>
     </>
   )
