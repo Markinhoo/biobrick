@@ -1,0 +1,12 @@
+/* Compact animated aura and a shared right edge for both quick actions. */
+.floating-whatsapp,.floating-whatsapp:hover{background:transparent;box-shadow:none;border-radius:50%}
+.floating-whatsapp::after{display:block;inset:1px;border:1px solid #68ee91a8;border-radius:50%;box-shadow:0 0 10px #3fe37675;opacity:.68;animation:whatsapp-aura-compact 2.5s ease-in-out infinite;pointer-events:none}
+.floating-whatsapp svg{width:46px;height:46px;color:#25d366;transform:none;filter:drop-shadow(0 3px 5px #06140b9c);transition:transform .2s}
+.floating-whatsapp:hover svg{transform:scale(1.06)}
+.floating-whatsapp.is-docked{box-shadow:none}
+.back-to-top{right:24px;bottom:84px}
+.back-to-top svg{width:28px;height:28px}
+.theme-toggle{width:62px;min-width:62px;gap:0}
+@keyframes whatsapp-aura-compact{50%{transform:scale(1.08);opacity:.25;box-shadow:0 0 13px #3fe37686}}
+@media(max-width:700px){.back-to-top{right:16px;bottom:78px}}
+@media(prefers-reduced-motion:reduce){.floating-whatsapp::after{animation:none}}

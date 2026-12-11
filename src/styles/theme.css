@@ -1,0 +1,43 @@
+/* The dark palette remains the default; these rules supply the complete light variant. */
+:root[data-theme='light']{color:#18251b;background:#f5f8f3}
+:root[data-theme='light'] .site-header{background:rgba(246,250,245,.94);border-bottom-color:#c9d8c5}
+:root[data-theme='light'] .site-nav>a:not(.nav-contact){color:#203321}
+:root[data-theme='light'] .site-nav>a:not(.nav-contact):hover{color:#3b802c}
+:root[data-theme='light'] .nav-contact{border-color:#386f2c;color:#285f23}
+:root[data-theme='light'] .nav-contact:hover{background:#386f2c;color:#fff}
+:root[data-theme='light'] .theme-toggle{background:#e8f1e6;color:#234320;border-color:#a9c1a4}
+:root[data-theme='light'] .theme-toggle:hover{color:#17672f;border-color:#17672f}
+:root[data-theme='light'] .hero{background:#edf4eb;color:#142217}
+:root[data-theme='light'] .hero-photo{background-image:linear-gradient(90deg,#edf4eb 0%,rgba(237,244,235,.76) 38%,rgba(237,244,235,.12) 100%),url('/images/construccion.jpg');filter:saturate(.76)}
+:root[data-theme='light'] .hero-grid{opacity:.1}
+:root[data-theme='light'] .hero-copy>p,:root[data-theme='light'] .hero-location{color:#304436}
+:root[data-theme='light'] .hero-side-note{color:#17261c}
+:root[data-theme='light'] .eyebrow,:root[data-theme='light'] .section-kicker{color:#367b25}
+:root[data-theme='light'] h1 em,:root[data-theme='light'] h2 span{color:#4a902b}
+:root[data-theme='light'] .services{background:#f8fbf7;color:#18261b}
+:root[data-theme='light'] .section-heading>p{color:#475b4a}
+:root[data-theme='light'] .filter{border-color:#a5bca5;color:#344f37}
+:root[data-theme='light'] .filter:hover{border-color:#438137;color:#2c712b}
+:root[data-theme='light'] .filter.active{background:#285c2c;border-color:#285c2c;color:#fff}
+:root[data-theme='light'] .service-card{background:#fff;border-color:#d3e0d1;box-shadow:0 12px 35px #1b44200b}
+:root[data-theme='light'] .service-card:hover{border-color:#75a66a}
+:root[data-theme='light'] .service-category{color:#367b25}
+:root[data-theme='light'] .service-content p{color:#435348}
+:root[data-theme='light'] .service-detail{color:#5e6f62;border-color:#dce8d9}
+:root[data-theme='light'] .service-disclaimer{color:#546657}
+:root[data-theme='light'] .method{background:#e7efe5;color:#192a1d}
+:root[data-theme='light'] .method-heading>p:last-child,:root[data-theme='light'] .method-steps p{color:#475d4c}
+:root[data-theme='light'] .method-steps,:root[data-theme='light'] .method-steps>div{border-color:#bed0bb}
+:root[data-theme='light'] .method-steps>div>span{color:#367b25}
+:root[data-theme='light'] .values{background:#f1f6ef;color:#1b2a1e}
+:root[data-theme='light'] .values-list span{border-color:#bdcfba;color:#36503b}
+:root[data-theme='light'] .footer{background:#e2ede0}
+:root[data-theme='light'] .footer-inner{color:#4c604f}
+:root[data-theme='light'] .back-to-top{background:#fff;color:#24652c;border-color:#9bb995}
+@media(max-width:700px){:root[data-theme='light'] .site-nav{background:#f4f9f2;border-bottom-color:#c6d7c2}:root[data-theme='light'] .menu-toggle{border-color:#8fac8d}:root[data-theme='light'] .menu-toggle span{background:#254929}:root[data-theme='light'] .hero-photo{background-image:linear-gradient(0deg,#edf4eb 0%,rgba(237,244,235,.94) 24%,rgba(237,244,235,.34) 78%),url('/images/construccion.jpg')}}
+:root[data-theme='light'] .contact{background:#e7efe5;color:#192a1d}
+:root[data-theme='light'] .contact .section-kicker,:root[data-theme='light'] .contact h2 span,:root[data-theme='light'] .contact-details span{color:#367b25}
+:root[data-theme='light'] .contact-details,:root[data-theme='light'] .contact-details>div{border-color:#bed0bb}
+:root[data-theme='light'] .contact::before{background:radial-gradient(circle,#82d7634d 0%,#72be522a 35%,transparent 72%)}
+:root[data-theme='light'] .button-dark{background:#285c2c;color:#fff}
+:root[data-theme='light'] .button-dark:hover{background:#377c39}

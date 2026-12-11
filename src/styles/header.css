@@ -1,0 +1,7 @@
+.site-header{height:86px;background:rgba(12,16,16,.96);border-bottom:1px solid #26302b;position:sticky;top:0;z-index:100;backdrop-filter:blur(16px)}
+.header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.brand img{width:auto;height:64px}
+.site-nav{display:flex;align-items:center;gap:36px;font-size:.88rem;font-weight:700}
+.site-nav>a:not(.nav-contact){transition:color .2s}.site-nav>a:not(.nav-contact):hover{color:#9beb3d}
+.nav-contact{border:1px solid #9beb3d;color:#9beb3d;padding:13px 18px;transition:background .2s,color .2s}.nav-contact:hover{background:#9beb3d;color:#0c1010}
+.menu-toggle{display:none}
