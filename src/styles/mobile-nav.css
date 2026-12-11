@@ -22,10 +22,5 @@
   .hero-inner{padding-top:clamp(130px,20svh,220px);padding-bottom:82px}
   .hero-carousel-progress{bottom:32px}
   .footer{padding-bottom:35px}
-  :root[data-theme='light'] .mobile-nav{background:#f6faf3f5;border-top-color:#bdd4b8;box-shadow:0 -7px 28px #1d4d221c}
-  :root[data-theme='light'] .mobile-nav a{color:#637765}
-  :root[data-theme='light'] .mobile-nav a.is-active,:root[data-theme='light'] .mobile-nav a:hover{color:#317529}
-  :root[data-theme='light'] .mobile-nav a.is-active .mobile-nav-icon::after{background:#3f8e35}
-  :root[data-theme='light'] .mobile-nav-whatsapp .mobile-nav-icon{color:#1caa53}
 }
 @media(prefers-reduced-motion:reduce){.mobile-nav-whatsapp .mobile-nav-icon::before{animation:none}}

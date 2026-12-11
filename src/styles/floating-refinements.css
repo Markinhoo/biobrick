@@ -6,7 +6,6 @@
 .floating-whatsapp.is-docked{box-shadow:none}
 .back-to-top{right:24px;bottom:84px}
 .back-to-top svg{width:28px;height:28px}
-.theme-toggle{width:62px;min-width:62px;gap:0}
 @keyframes whatsapp-aura-compact{50%{transform:scale(1.08);opacity:.25;box-shadow:0 0 13px #3fe37686}}
 @media(max-width:700px){.back-to-top{right:16px;bottom:78px}}
 @media(prefers-reduced-motion:reduce){.floating-whatsapp::after{animation:none}}
