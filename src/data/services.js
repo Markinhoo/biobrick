@@ -11,4 +11,4 @@ export const services = [
   { title: 'Servicios técnicos y capacitación', category: 'Tecnología', image: 'capacitacion', text: 'Apoyo técnico y formación orientados a necesidades concretas.', detail: 'Diagnóstico, asesoría, supervisión y capacitación.' },
 ]
 
-export const filters = ['Todos', 'Infraestructura', 'Operación', 'Tecnología', 'Suministro']
+export const filters = ['Infraestructura', 'Operación', 'Tecnología', 'Suministro']
