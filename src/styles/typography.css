@@ -1,0 +1,18 @@
+:root{
+  --biobrick-text-gradient:linear-gradient(105deg,#39FF14 0%,#39FF14 20%,#75F65B 32%,#B6E5AE 44%,#E5EAE6 54%,#fff 65%,#89939E 76%,#E8EDF2 88%,#7C8792 100%);
+}
+
+h1,h2,h3,.section-kicker,.eyebrow,.service-category{
+  width:fit-content;
+  max-width:100%;
+  background:var(--biobrick-text-gradient);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+
+h1 em,h2 span,.intro h2 span,.contact h2 span{
+  color:inherit;
+  -webkit-text-fill-color:inherit;
+}

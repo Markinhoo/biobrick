@@ -12,6 +12,7 @@ import './styles/refinements.css'
 import './styles/carousel.css'
 import './styles/floating-refinements.css'
 import './styles/mobile-nav.css'
+import './styles/typography.css'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
