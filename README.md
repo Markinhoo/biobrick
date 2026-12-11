@@ -16,7 +16,7 @@ Publica esta carpeta como un repositorio independiente e impórtalo en Vercel. D
 ## Contenido
 
 - Los datos de contacto y el catálogo provienen de los archivos proporcionados.
-- El carrusel inicial usa las seis imágenes WebP suministradas y mantiene fijo el texto de portada.
+- El carrusel inicial usa seis imágenes horizontales en escritorio y diez imágenes verticales optimizadas en celular; el texto de portada permanece fijo.
 - Los enlaces de contacto usan WhatsApp, `mailto:` y `tel:`; no se almacena información del visitante.
 
 ## Estructura

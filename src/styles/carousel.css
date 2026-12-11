@@ -12,5 +12,5 @@
 .hero-carousel-progress button.is-active{width:47px;background:#9bea4d}
 .hero-carousel-progress button:focus-visible{outline:2px solid #9bea4d;outline-offset:5px}
 @keyframes hero-drift{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.08) translateX(-1%)}}
-@media(max-width:700px){.hero-slide img{object-position:65% center}.hero-slides::after{background:linear-gradient(0deg,#0c1413f7 0%,#0c1413c8 36%,#0c14134d 85%)}.hero-carousel-progress{left:50%;bottom:24px}}
+@media(max-width:700px){.hero-slide img{object-position:center center}.hero-slides::after{background:linear-gradient(0deg,#0c1413f7 0%,#0c1413c8 36%,#0c14134d 85%)}.hero-carousel-progress{left:50%;bottom:24px;gap:5px}.hero-carousel-progress button{width:15px}.hero-carousel-progress button.is-active{width:28px}}
 @media(prefers-reduced-motion:reduce){.hero-slide,.hero-slide img{transition:none;animation:none}}
