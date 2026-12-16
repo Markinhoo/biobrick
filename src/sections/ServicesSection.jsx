@@ -1,13 +1,31 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import ServiceCard from '../components/ServiceCard.jsx'
 import { services, filters } from '../data/services.js'
 
 export default function ServicesSection() {
   const [category, setCategory] = useState(filters[0])
   const [slide, setSlide] = useState(0)
-  const touchStart = useRef(null)
+  const dragStart = useRef(null)
+  const tabList = useRef(null)
+  const mounted = useRef(false)
   const visibleServices = services.filter((service) => service.category === category)
   const currentService = visibleServices[slide]
+
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true
+      return
+    }
+    const selected = tabList.current?.querySelector('[aria-selected="true"]')
+    const list = tabList.current
+    if (!selected || !list) return
+    const selectedRect = selected.getBoundingClientRect()
+    const listRect = list.getBoundingClientRect()
+    list.scrollTo({
+      left: list.scrollLeft + selectedRect.left - listRect.left - (listRect.width - selectedRect.width) / 2,
+      behavior: 'smooth',
+    })
+  }, [category])
 
   const selectCategory = (nextCategory) => {
     setCategory(nextCategory)
@@ -15,7 +33,15 @@ export default function ServicesSection() {
   }
 
   const moveSlide = (direction) => {
-    setSlide((current) => (current + direction + visibleServices.length) % visibleServices.length)
+    const nextSlide = slide + direction
+    if (nextSlide >= 0 && nextSlide < visibleServices.length) {
+      setSlide(nextSlide)
+      return
+    }
+    const nextCategory = filters[(filters.indexOf(category) + direction + filters.length) % filters.length]
+    const nextServices = services.filter((service) => service.category === nextCategory)
+    setCategory(nextCategory)
+    setSlide(direction > 0 ? 0 : nextServices.length - 1)
   }
 
   const handleTabKeyDown = (event, index) => {
@@ -28,11 +54,14 @@ export default function ServicesSection() {
     event.currentTarget.parentElement.children[nextIndex].focus()
   }
 
-  const handleTouchEnd = (event) => {
-    if (touchStart.current === null) return
-    const distance = event.changedTouches[0].clientX - touchStart.current
-    touchStart.current = null
-    if (Math.abs(distance) > 50) moveSlide(distance < 0 ? 1 : -1)
+  const handlePointerEnd = (event) => {
+    if (!dragStart.current) return
+    const distanceX = event.clientX - dragStart.current.x
+    const distanceY = event.clientY - dragStart.current.y
+    dragStart.current = null
+    if (Math.abs(distanceX) > 50 && Math.abs(distanceX) > Math.abs(distanceY)) {
+      moveSlide(distanceX < 0 ? 1 : -1)
+    }
   }
 
   return (
@@ -42,7 +71,7 @@ export default function ServicesSection() {
           <div><p className="section-kicker">LO QUE HACEMOS</p><h2 id="services-title">Soluciones que <span>se conectan.</span></h2></div>
           <p>Un portafolio multidisciplinario para responder a las necesidades de cada proyecto.</p>
         </div>
-        <div className="filter-list" role="tablist" aria-label="Áreas de trabajo">
+        <div className="filter-list" role="tablist" aria-label="Áreas de trabajo" ref={tabList}>
           {filters.map((item, index) => (
             <button
               key={item}
@@ -65,18 +94,26 @@ export default function ServicesSection() {
           className="service-carousel"
           role="tabpanel"
           aria-labelledby={`service-tab-${filters.indexOf(category)}`}
-          onTouchStart={(event) => { touchStart.current = event.touches[0].clientX }}
-          onTouchEnd={handleTouchEnd}
-          onTouchCancel={() => { touchStart.current = null }}
+          onPointerDown={(event) => { dragStart.current = { x: event.clientX, y: event.clientY } }}
+          onPointerUp={handlePointerEnd}
+          onPointerCancel={() => { dragStart.current = null }}
         >
           <div className="service-grid" key={currentService.title}>
             <ServiceCard service={currentService} />
           </div>
-          <div className="service-carousel-controls" aria-label="Navegar servicios">
+          <div className="service-carousel-controls" aria-label={`Servicio ${slide + 1} de ${visibleServices.length} en ${category}`}>
             <span className="service-carousel-count">{slide + 1} / {visibleServices.length}</span>
-            <div className="service-carousel-actions">
-              <button type="button" aria-label="Servicio anterior" onClick={() => moveSlide(-1)}><span aria-hidden="true">←</span></button>
-              <button type="button" aria-label="Servicio siguiente" onClick={() => moveSlide(1)}><span aria-hidden="true">→</span></button>
+            <div className="service-carousel-dots">
+              {visibleServices.map((service, index) => (
+                <button
+                  key={service.title}
+                  type="button"
+                  className={index === slide ? 'is-active' : ''}
+                  aria-label={`Mostrar ${service.title}`}
+                  aria-current={index === slide ? 'true' : undefined}
+                  onClick={() => setSlide(index)}
+                />
+              ))}
             </div>
           </div>
         </div>

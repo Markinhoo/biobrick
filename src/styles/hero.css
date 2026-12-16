@@ -3,7 +3,7 @@
 .hero-grid{position:absolute;inset:0;opacity:.15;background-image:linear-gradient(#bbff7d 1px,transparent 1px),linear-gradient(90deg,#bbff7d 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,#000,transparent 80%)}
 .hero-inner{position:relative;z-index:1;padding-block:110px 130px}
 .hero-copy{max-width:790px}.eyebrow{display:flex;align-items:center;gap:13px;margin-bottom:27px}.eyebrow-line{width:29px;height:2px;background:#9beb3d}
-h1{font-size:clamp(4.2rem,8vw,8.5rem);line-height:.98;letter-spacing:-.045em;margin-bottom:32px;font-weight:800;max-width:900px}h1 em{font-style:normal;color:#9beb3d;display:block}
+h1{font-size:clamp(3rem,6vw,6rem);line-height:.98;letter-spacing:-.045em;margin-bottom:32px;font-weight:800;max-width:900px}h1 em{font-style:normal;color:#9beb3d;display:block}
 .hero-copy>p{font-size:clamp(1.15rem,1.7vw,1.46rem);line-height:1.55;color:#d5ddd7;max-width:580px;margin-bottom:37px}
 .button{min-height:54px;padding:15px 23px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.91rem;transition:transform .2s,background .2s,color .2s;border:1px solid transparent}.button:hover{transform:translateY(-2px)}.button:focus-visible,.filter:focus-visible,.site-nav a:focus-visible,.menu-toggle:focus-visible,a:focus-visible{outline:2px solid #9beb3d;outline-offset:4px}
 .hero-location{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:64px;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:#cad2cb}.location-dot{width:7px;height:7px;border-radius:50%;background:#9beb3d;box-shadow:0 0 12px #9beb3d}.hero-separator{width:1px;height:15px;background:#89958a}
